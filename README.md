@@ -1,6 +1,6 @@
 # Employee Directory
 
-Check the resources folder to get the required mockups and resources
+Check the resources folder to get the required mockups and resources. Please complete the task using React
 
  1. The directory homepage should be designed as the mock-up above.
  2. Employee will have properties like
