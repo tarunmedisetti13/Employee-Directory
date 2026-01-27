@@ -1,32 +1,73 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/571rvDU8)
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=22385250&assignment_repo_type=AssignmentRepo)
-# Employee Directory
+# React + TypeScript + Vite
 
-Check the resources folder to get the required mockups and resources. Please complete the task using React
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
- 1. The directory homepage should be designed as the mock-up above.
- 2. Employee will have properties like
+Currently, two official plugins are available:
 
-	    First Name
-	    Last Name
-	    Preferred Name (auto populated from First Name and Last Name)
-	    Email
-	    Job Title
-	    Office
-	    Department
-	    Phone Number
-	    Skype ID
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
- 3. Create a pop-up to add new employees with all the above properties
-    with validations.
- 4.	Employees should be searchable by properties mentioned above.
- 5.	Search should be available by both Alphabet and input on selected Filter By property. (See search in Image)
- 6.	Functionality should be added to filter employees by Department, Offices and Job Title. (See filters in image)
- 7.	On clicking Employee card, Employee Details pop-up should be displayed with all employee details.
- 8.	Employee Details should have an option to edit the details inline.
+## React Compiler
 
-Note:
-1. Task must be completed as an individual effort. Do not collaborate with anyone or share it with any individual, party, or entity.
-2. Due date for completion is specified by the mentor.
-3. All Tasks must be submitted in Classroom.
-4. Free free to reach out to your mentor for any assistance.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```

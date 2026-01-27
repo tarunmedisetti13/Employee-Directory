@@ -1,0 +1,15 @@
+@use "../Common/styles/variables" as *;
+
+#app-logo {
+    width: 12vw;
+    height: 8vh;
+}
+#app-name {
+    color: $primary-color;
+}
+header {
+    align-items: end;
+}
+#welcome-text {
+    color: $primary-color;
+}

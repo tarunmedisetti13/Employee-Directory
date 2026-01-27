@@ -1,0 +1,59 @@
+$dashboard-primary-color: rgba(0, 177, 252);
+$light-color: #fff;
+#employee-dashboard {
+    li{
+        list-style-type: none;
+        
+    }
+    #alphabet-list {
+        gap: 0.2vw;
+        li{
+            text-align: center;
+            width: 2.5vw;
+            height: 5.5vh;
+            background-color: $dashboard-primary-color;
+            color: $light-color;
+            cursor: pointer;
+            padding-top: 0.4vh;
+        }
+        #employee-icon {
+            font-size: 2vw;
+        }
+    }
+    
+}
+#search-item::placeholder{
+    font-size: 1vw;
+}
+ #add-employee-btn {
+    background-color: $dashboard-primary-color;
+    color: $light-color;
+    font-weight: 600;
+}
+#clear-btn {
+    background-color: rgba(105, 186, 0);
+    color: $light-color;
+    font-size: small;
+}
+.filter-dropdown {
+    padding: 1vh 1vw;
+    font-size: 1.1vw;
+
+}
+.filter-dropdown-container {
+    margin-right: 14vw;
+}
+#search {
+    outline: none;
+    padding: 0.4vh 0.5vw;
+    width: 16vw;
+}
+#search::placeholder {
+    font-size: 0.9vw;
+}
+#filter-note {
+    font-size: 0.85vw;
+}
+#employee-grid {
+    height: 57vh;
+}
